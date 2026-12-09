@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Peluang Kejadian Majemuk - Sopi Permata (12 7)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'float-delayed': 'float 4s ease-in-out 2s infinite',
+                        'pop': 'pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                        'shake': 'shake 0.4s ease-in-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(4deg)' },
+                        },
+                        pop: {
+                            '0%': { transform: 'scale(0.92)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '25%': { transform: 'translateX(-8px)' },
+                            '50%': { transform: 'translateX(8px)' },
+                            '75%': { transform: 'translateX(-4px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at top left, #eef2ff, #f8fafc, #fdf4ff);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .math-box {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            color: #ffffff;
+            border-radius: 1rem;
+            padding: 1rem 1.25rem;
+            font-family: 'JetBrains Mono', monospace;
+            box-shadow: 0 10px 25px -5px rgba(49, 46, 129, 0.25);
+        }
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 0.2rem;
+            font-size: 0.9em;
+        }
+        .fraction > span:first-child {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 0.25rem;
+            line-height: 1.1;
+        }
+        .fraction > span:last-child {
+            padding: 0 0.25rem;
+            line-height: 1.1;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-900 flex flex-col justify-between">
+
+    <!-- Navbar Progress Top (Tampil setelah halaman Cover) -->
+    <header id="top-nav" class="hidden sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center font-bold shadow-md">
+                    <i class="fa-solid fa-dice"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-sm sm:text-base text-slate-900 leading-tight">Peluang Kejadian Majemuk</h1>
+                    <p class="text-xs text-slate-500 font-medium">Sopi Permata • Kelas 12 7</p>
+                </div>
+            </div>
+
+            <!-- Navigasi Cepat Halaman -->
+            <nav class="flex items-center gap-1 sm:gap-2 bg-slate-100 p-1 rounded-xl text-xs sm:text-sm font-semibold">
+                <button onclick="goToPage(1)" id="nav-btn-1" class="px-2.5 py-1.5 rounded-lg transition-all text-slate-600 hover:text-indigo-600">
+                    <i class="fa-solid fa-home sm:mr-1"></i><span class="hidden sm:inline">Cover</span>
+                </button>
+                <button onclick="goToPage(2)" id="nav-btn-2" class="px-2.5 py-1.5 rounded-lg transition-all text-slate-600 hover:text-indigo-600">
+                    <i class="fa-solid fa-bullseye sm:mr-1"></i><span class="hidden sm:inline">Tujuan</span>
+                </button>
+                <button onclick="goToPage(3)" id="nav-btn-3" class="px-2.5 py-1.5 rounded-lg transition-all text-slate-600 hover:text-indigo-600">
+                    <i class="fa-solid fa-book-open sm:mr-1"></i><span class="hidden sm:inline">Materi</span>
+                </button>
+                <button onclick="goToPage(4)" id="nav-btn-4" class="px-2.5 py-1.5 rounded-lg transition-all text-slate-600 hover:text-indigo-600">
+                    <i class="fa-solid fa-gamepad sm:mr-1"></i><span class="hidden sm:inline">Game Soal</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6 md:p-8">
+        <div class="w-full max-w-5xl">
+
+            <!-- =====================================================================
+                 HALAMAN 1: COVER (SAMPUL DEPAN)
+            ====================================================================== -->
+            <section id="page-1" class="animate-pop">
+                <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-14 relative overflow-hidden border-2 border-indigo-100">
+                    <!-- Dekorasi Latar Belakang Mengambang -->
+                    <div class="absolute -top-10 -right-10 w-48 h-48 bg-indigo-200/40 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="absolute -bottom-12 -left-12 w-56 h-56 bg-purple-200/40 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <!-- Ikon Probabilitas Dekoratif -->
+                    <div class="hidden md:flex absolute top-10 right-12 w-16 h-16 bg-amber-100 text-amber-600 rounded-2xl items-center justify-center text-3xl shadow-md animate-float border border-amber-200">
+                        <i class="fa-solid fa-dice-five"></i>
+                    </div>
+                    <div class="hidden md:flex absolute bottom-12 right-16 w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl items-center justify-center text-2xl shadow-md animate-float-delayed border border-emerald-200">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+                    <div class="hidden md:flex absolute top-28 left-10 w-12 h-12 bg-rose-100 text-rose-600 rounded-2xl items-center justify-center text-xl shadow-md animate-float-delayed border border-rose-200">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+
+                    <div class="relative z-10 text-center max-w-3xl mx-auto">
+                        <!-- Badge Mata Pelajaran -->
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs sm:text-sm mb-6 shadow-sm">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>MATEMATIKA WAJIB • KELAS XII SMA</span>
+                        </div>
+
+                        <!-- Judul Utama -->
+                        <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 mb-4 leading-tight">
+                            PETUALANGAN <br>
+                            <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+                                PELUANG KEJADIAN MAJEMUK
+                            </span>
+                        </h1>
+
+                        <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+                            Media Pembelajaran Interaktif & Game Tantangan Probabilitas: Kuasai konsep Saling Lepas, Tidak Saling Lepas, Saling Bebas, hingga Kejadian Bersyarat!
+                        </p>
+
+                        <!-- Kartu Identitas Pembuat (Sopi Permata - 12 7) -->
+                        <div class="bg-gradient-to-r from-indigo-600 to-purple-700 p-0.5 rounded-2xl max-w-md mx-auto mb-9 shadow-xl transform hover:scale-[1.02] transition-transform">
+                            <div class="bg-white rounded-[14px] p-5 flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-4 text-left">
+                                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-2xl font-extrabold shadow-inner shrink-0">
+                                        SP
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md">Disusun Oleh</span>
+                                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Sopi Permata</h2>
+                                        <p class="text-sm font-bold text-slate-600 flex items-center gap-1.5 mt-0.5">
+                                            <i class="fa-solid fa-school text-purple-600"></i>
+                                            Kelas: <span class="text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200">12 7</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="text-indigo-200 text-3xl hidden sm:block">
+                                    <i class="fa-solid fa-award"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Mulai Petualangan -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                            <button onclick="goToPage(2)" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-lg shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3">
+                                <span>Mulai Petualangan</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="goToPage(4)" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-base border-2 border-slate-200 hover:border-indigo-300 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-map-location-dot text-amber-500"></i>
+                                <span>Peta 10 Level (30 Soal)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 HALAMAN 2: TUJUAN PEMBELAJARAN
+            ====================================================================== -->
+            <section id="page-2" class="hidden animate-pop">
+                <div class="glass-card rounded-3xl p-6 sm:p-10 border-2 border-indigo-100">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5 mb-6">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">Halaman 2 • Target Belajar</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Tujuan Pembelajaran</h2>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-600 text-base sm:text-lg mb-6 leading-relaxed">
+                        Setelah mempelajari materi dan menyelesaikan tantangan pada game pembelajaran ini, peserta didik diharapkan mampu:
+                    </p>
+
+                    <!-- Grid Kartu Tujuan Pembelajaran -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-8">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:border-indigo-300 transition-all flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base sm:text-lg">Memahami Konsep Kejadian Majemuk</h3>
+                                <p class="text-slate-600 text-sm mt-1 leading-relaxed">
+                                    Mengidentifikasi perbedaan antara kejadian tunggal dan gabungan dua atau lebih kejadian dalam ruang sampel percobaan acak.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:border-emerald-300 transition-all flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base sm:text-lg">Kejadian Saling Lepas & Tidak Saling Lepas</h3>
+                                <p class="text-slate-600 text-sm mt-1 leading-relaxed">
+                                    Menentukan peluang gabungan dua kejadian (<span class="font-mono font-semibold text-emerald-700">A ∪ B</span>) baik yang tidak memiliki irisan maupun yang memiliki irisan.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:border-purple-300 transition-all flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base sm:text-lg">Kejadian Saling Bebas & Bersyarat</h3>
+                                <p class="text-slate-600 text-sm mt-1 leading-relaxed">
+                                    Menghitung peluang dua kejadian yang saling bebas (<span class="font-mono font-semibold text-purple-700">A ∩ B</span>) serta peluang kejadian bersyarat (<span class="font-mono font-semibold text-purple-700">A | B</span>).
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:border-amber-300 transition-all flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 font-extrabold flex items-center justify-center shrink-0 mt-0.5">4</div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base sm:text-lg">Pemecahan Masalah Kontekstual</h3>
+                                <p class="text-slate-600 text-sm mt-1 leading-relaxed">
+                                    Menerapkan rumus peluang kejadian majemuk untuk menyelesaikan soal cerita sehari-hari mulai dari level Gampang, Sedang, hingga Susah (HOTS).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigasi Bawah Halaman 2 -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+                        <button onclick="goToPage(1)" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Kembali ke Cover</span>
+                        </button>
+                        <button onclick="goToPage(3)" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-500/20 transition-all flex items-center gap-2">
+                            <span>Lanjut ke Materi & Contoh Soal</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 HALAMAN 3: MATERI PENJELASAN & CONTOH SOAL
+            ====================================================================== -->
+            <section id="page-3" class="hidden animate-pop">
+                <div class="glass-card rounded-3xl p-6 sm:p-10 border-2 border-indigo-100">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5 mb-6">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600 bg-purple-50 px-3 py-1 rounded-full">Halaman 3 • Konsep & Pembahasan</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Materi Peluang Kejadian Majemuk</h2>
+                        </div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-500 bg-slate-100 px-3.5 py-2 rounded-xl">
+                            Pilih tab di bawah untuk mempelajari tiap jenis peluang 👇
+                        </div>
+                    </div>
+
+                    <!-- Tab Selector 4 Sub-Materi -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-6">
+                        <button onclick="selectMaterialTab(0)" id="mat-tab-0" class="p-3.5 rounded-2xl font-bold text-xs sm:text-sm text-left transition-all border-2 bg-indigo-600 text-white border-indigo-600 shadow-md">
+                            <div class="opacity-80 text-[11px] uppercase">Materi 1</div>
+                            <div>Saling Lepas</div>
+                        </button>
+                        <button onclick="selectMaterialTab(1)" id="mat-tab-1" class="p-3.5 rounded-2xl font-bold text-xs sm:text-sm text-left transition-all border-2 bg-white text-slate-700 border-slate-200 hover:border-indigo-300">
+                            <div class="opacity-70 text-[11px] uppercase">Materi 2</div>
+                            <div>Tidak Saling Lepas</div>
+                        </button>
+                        <button onclick="selectMaterialTab(2)" id="mat-tab-2" class="p-3.5 rounded-2xl font-bold text-xs sm:text-sm text-left transition-all border-2 bg-white text-slate-700 border-slate-200 hover:border-indigo-300">
+                            <div class="opacity-70 text-[11px] uppercase">Materi 3</div>
+                            <div>Saling Bebas</div>
+                        </button>
+                        <button onclick="selectMaterialTab(3)" id="mat-tab-3" class="p-3.5 rounded-2xl font-bold text-xs sm:text-sm text-left transition-all border-2 bg-white text-slate-700 border-slate-200 hover:border-indigo-300">
+                            <div class="opacity-70 text-[11px] uppercase">Materi 4</div>
+                            <div>Kejadian Bersyarat</div>
+                        </button>
+                    </div>
+
+                    <!-- Konten Materi Dinamis -->
+                    <div id="material-content" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 mb-8 shadow-sm">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+
+                    <!-- Navigasi Bawah Halaman 3 -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+                        <button onclick="goToPage(2)" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Tujuan Pembelajaran</span>
+                        </button>
+                        <button onclick="goToPage(4)" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/30 transition-all flex items-center gap-2 animate-bounce">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <span>Mulai Tantangan 10 Level!</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 HALAMAN 4+: ARENA GAME 10 LEVEL PROGRESIF (30 SOAL BERTINGKAT)
+            ====================================================================== -->
+            <section id="page-4" class="hidden animate-pop">
+                <!-- Peta Level (Level 1 sampai Level 10) -->
+                <div id="quiz-lobby" class="glass-card rounded-3xl p-6 sm:p-10 border-2 border-indigo-100">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6 mb-6">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3.5 py-1 rounded-full">Halaman 4+ • Peta Petualangan 10 Level</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Pilih Level Tantangan (Level 1 – 10)</h2>
+                            <p class="text-slate-600 text-sm sm:text-base mt-1">
+                                Setiap level berisi <strong>3 soal</strong> (Total 30 Soal). Taklukkan Level 1 hingga Level 10 untuk menjadi Master Peluang!
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <div class="bg-amber-50 border border-amber-200 px-4 py-2.5 rounded-2xl text-right">
+                                <div class="text-[11px] font-bold uppercase text-amber-700">Total Skor Kumulatif</div>
+                                <div class="text-xl font-extrabold text-amber-600 flex items-center justify-end gap-1.5">
+                                    <i class="fa-solid fa-star"></i>
+                                    <span id="lobby-total-score">0</span> Poin
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Legenda Tingkat Kesulitan -->
+                    <div class="flex flex-wrap items-center gap-3 mb-6 text-xs font-bold">
+                        <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
+                            <i class="fa-solid fa-seedling"></i> Level 1 – 3: Gampang
+                        </span>
+                        <span class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center gap-1.5">
+                            <i class="fa-solid fa-fire"></i> Level 4 – 7: Sedang
+                        </span>
+                        <span class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1.5">
+                            <i class="fa-solid fa-dragon"></i> Level 8 – 10: Susah (HOTS)
+                        </span>
+                    </div>
+
+                    <!-- Grid 10 Kartu Level -->
+                    <div id="levels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 mb-8">
+                        <!-- Diisi secara dinamis oleh JavaScript -->
+                    </div>
+
+                    <!-- Tombol Bawah Peta Level -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+                        <button onclick="goToPage(3)" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Kembali ke Materi</span>
+                        </button>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button onclick="resetAllProgress()" class="px-4 py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>Reset Progres</span>
+                            </button>
+                            <button onclick="startLevel(getNextRecommendedLevel())" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-play"></i>
+                                <span id="btn-continue-level-text">Mainkan Level 1</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arena Bermain Soal Per Level -->
+                <div id="quiz-arena" class="hidden glass-card rounded-3xl p-5 sm:p-8 md:p-10 border-2 border-indigo-100">
+                    <!-- HUD Status Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 text-white p-4 rounded-2xl mb-5 shadow-md">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span id="hud-level-badge" class="bg-indigo-600 px-3 py-1 rounded-xl font-extrabold text-xs sm:text-sm">
+                                Level 1 / 10
+                            </span>
+                            <span id="q-counter" class="bg-slate-800 border border-slate-700 px-3 py-1 rounded-xl font-bold text-xs sm:text-sm text-indigo-200">
+                                Soal 1 / 3
+                            </span>
+                            <span id="q-difficulty-badge" class="px-3 py-1 rounded-xl font-bold text-xs uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                Gampang
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-bold">
+                            <div class="flex items-center gap-1 text-rose-400" title="Nyawa di Level Ini">
+                                <span id="hud-hearts">❤️❤️❤️</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 text-amber-400" title="Skor Level">
+                                <i class="fa-solid fa-star"></i>
+                                <span id="hud-score">0</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 text-orange-400" title="Jawaban Benar Beruntun">
+                                <i class="fa-solid fa-fire-flame-curved"></i>
+                                <span id="hud-streak">0</span>x
+                            </div>
+                            <button onclick="quitToLobby()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors text-xs flex items-center gap-1" title="Kembali ke Peta Level">
+                                <i class="fa-solid fa-map"></i>
+                                <span class="hidden sm:inline">Peta</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar Visual Per Level -->
+                    <div class="mb-6">
+                        <div class="flex justify-between text-xs font-bold text-slate-500 mb-1.5">
+                            <span id="hud-level-title">Level 1: Dasar Saling Lepas</span>
+                            <span id="hud-progress-text">Soal 1 dari 3</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                            <div id="q-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 transition-all duration-500" style="width: 33%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Pertanyaan -->
+                    <div class="mb-6">
+                        <div class="inline-block text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-2" id="q-topic-tag">
+                            Kejadian Saling Lepas
+                        </div>
+                        <h3 id="q-text" class="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 leading-relaxed">
+                            Memuat pertanyaan...
+                        </h3>
+                    </div>
+
+                    <!-- Pilihan Jawaban (A - E) -->
+                    <div id="q-options" class="grid grid-cols-1 gap-3 mb-6">
+                        <!-- Diisi secara dinamis oleh JS -->
+                    </div>
+
+                    <!-- Kotak Umpan Balik & Pembahasan Langkah demi Langkah -->
+                    <div id="q-feedback" class="hidden rounded-2xl p-5 sm:p-6 mb-6 border-2 transition-all">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div id="fb-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-xl font-bold shrink-0"></div>
+                            <div>
+                                <h4 id="fb-title" class="font-extrabold text-lg"></h4>
+                                <p id="fb-subtitle" class="text-xs sm:text-sm font-medium opacity-80"></p>
+                            </div>
+                        </div>
+                        <div class="bg-white/90 rounded-xl p-4 border border-slate-200/80 text-sm sm:text-base text-slate-800 leading-relaxed">
+                            <div class="font-extrabold text-indigo-700 text-xs uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                <i class="fa-solid fa-lightbulb text-amber-500"></i> Pembahasan Lengkap:
+                            </div>
+                            <div id="fb-explanation"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Lanjut Soal -->
+                    <div class="flex items-center justify-between pt-3 border-t border-slate-200">
+                        <span class="text-xs text-slate-400 font-medium hidden sm:inline">Pilih salah satu jawaban di atas untuk melihat pembahasan</span>
+                        <button id="btn-next-question" onclick="nextQuestion()" class="hidden ml-auto px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-500/30 transition-all flex items-center gap-2">
+                            <span id="btn-next-text">Soal Berikutnya</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Layar Perayaan Naik Level / Hasil Level / Tamat Level 10 -->
+                <div id="quiz-result" class="hidden glass-card rounded-3xl p-6 sm:p-10 border-2 border-indigo-100 text-center">
+                    <div id="res-icon-box" class="w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-4xl mx-auto mb-5 shadow-xl animate-bounce">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <span id="res-tag" class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3.5 py-1 rounded-full">Level Selesai!</span>
+                    <h2 id="res-title" class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">Level 1 Ditaklukkan!</h2>
+                    <p id="res-subtitle" class="text-slate-600 text-sm sm:text-base mt-1">Karya: <strong>Sopi Permata</strong> • Kelas <strong>12 7</strong></p>
+
+                    <!-- Kartu Skor Level -->
+                    <div class="max-w-lg mx-auto bg-gradient-to-br from-indigo-900 to-purple-900 text-white rounded-3xl p-6 sm:p-8 my-7 shadow-xl">
+                        <div class="text-xs uppercase tracking-widest text-indigo-200 font-bold" id="res-score-label">Skor Level Ini</div>
+                        <div class="text-5xl sm:text-6xl font-extrabold my-2 text-amber-300" id="res-score">0</div>
+                        <div id="res-badge" class="inline-block px-4 py-1.5 rounded-full bg-white/15 text-sm font-bold mt-1">
+                            ⭐⭐⭐ Bintang 3!
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3 mt-6 pt-6 border-t border-white/15 text-center">
+                            <div>
+                                <div class="text-2xl font-extrabold text-emerald-400" id="res-correct">0</div>
+                                <div class="text-xs text-indigo-200">Benar</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-extrabold text-rose-400" id="res-wrong">0</div>
+                                <div class="text-xs text-indigo-200">Salah</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-extrabold text-amber-300" id="res-total-all">0</div>
+                                <div class="text-xs text-indigo-200">Total Poin</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3" id="res-actions">
+                        <!-- Tombol dinamis (Ulangi Level / Lanjut Level Berikutnya / Peta Level) -->
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer Identitas -->
+    <footer class="text-center py-4 px-4 text-xs text-slate-500 font-medium">
+        Media Pembelajaran Interaktif Matematika SMA Kelas XII • <strong>Sopi Permata (12 7)</strong>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIC: MATERI & BANK 30 SOAL (LEVEL 1 SAMPAI LEVEL 10)
+    ====================================================================== -->
+    <script>
+        // Helper untuk format pecahan HTML yang rapi
+        function frac(num, den) {
+            return `<span class="fraction"><span>${num}</span><span>${den}</span></span>`;
+        }
+
+        // -------------------------------------------------------------------
+        // DATA HALAMAN 3: 4 SUB-MATERI & CONTOH SOAL LENGKAP
+        // -------------------------------------------------------------------
+        const materialsData = [
+            {
+                title: "1. Kejadian Saling Lepas (Mutually Exclusive)",
+                badge: "Tidak Ada Irisan (A ∩ B = ∅)",
+                description: "Dua kejadian A dan B dikatakan <strong>saling lepas</strong> jika kedua kejadian tersebut <strong>tidak dapat terjadi secara bersamaan</strong> dalam satu kali percobaan. Artinya, irisan himpunan A dan B adalah himpunan kosong.",
+                formula: "P(A ∪ B) = P(A) + P(B)",
+                note: "Kata kunci dalam soal biasanya menggunakan kata penghubung <strong>\"ATAU\"</strong> dan kedua syarat tidak memiliki elemen yang sama.",
+                exampleQuestion: "Sebuah dadu bersisi enam dilemparkan satu kali. Berapakah peluang munculnya mata dadu bilangan ganjil <strong>atau</strong> mata dadu angka 6?",
+                exampleSteps: [
+                    `Ruang sampel pelemparan 1 dadu: S = {1, 2, 3, 4, 5, 6} → <strong>n(S) = 6</strong>.`,
+                    `Misalkan A = kejadian muncul mata dadu ganjil = {1, 3, 5} → <strong>n(A) = 3</strong>, maka P(A) = ${frac(3, 6)}.`,
+                    `Misalkan B = kejadian muncul mata dadu angka 6 = {6} → <strong>n(B) = 1</strong>, maka P(B) = ${frac(1, 6)}.`,
+                    `Perhatikan bahwa A ∩ B = ∅ (tidak ada angka ganjil yang sekaligus angka 6), sehingga saling lepas.`,
+                    `Jadi, P(A ∪ B) = P(A) + P(B) = ${frac(3, 6)} + ${frac(1, 6)} = ${frac(4, 6)} = <strong>${frac(2, 3)}</strong>.`
+                ]
+            },
+            {
+                title: "2. Kejadian Tidak Saling Lepas",
+                badge: "Memiliki Irisan (A ∩ B ≠ ∅)",
+                description: "Dua kejadian A dan B dikatakan <strong>tidak saling lepas</strong> jika kedua kejadian tersebut <strong>dapat terjadi secara bersamaan</strong> dalam satu percobaan. Karena ada anggota yang terhitung dua kali, maka peluang irisannya harus dikurangkan.",
+                formula: "P(A ∪ B) = P(A) + P(B) - P(A ∩ B)",
+                note: "Kata kunci tetap menggunakan kata <strong>\"ATAU\"</strong>, namun terdapat anggota yang memenuhi syarat A sekaligus syarat B.",
+                exampleQuestion: "Dari satu set kartu remi (bridge) yang terdiri atas 52 kartu, diambil satu kartu secara acak. Berapa peluang terambilnya kartu <strong>As</strong> atau kartu berwarna <strong>Merah</strong>?",
+                exampleSteps: [
+                    `Total kartu remi: <strong>n(S) = 52</strong>.`,
+                    `Misalkan A = kejadian terambil kartu As. Ada 4 kartu As (As Hati, Wajik, Sekop, Keriting) → P(A) = ${frac(4, 52)}.`,
+                    `Misalkan B = kejadian terambil kartu Merah (Hati & Wajik). Ada 26 kartu merah → P(B) = ${frac(26, 52)}.`,
+                    `Irisan (A ∩ B) = kartu As yang berwarna Merah (As Hati dan As Wajik), ada 2 kartu → P(A ∩ B) = ${frac(2, 52)}.`,
+                    `P(A ∪ B) = ${frac(4, 52)} + ${frac(26, 52)} - ${frac(2, 52)} = ${frac(28, 52)} = <strong>${frac(7, 13)}</strong>.`
+                ]
+            },
+            {
+                title: "3. Kejadian Saling Bebas (Independent Events)",
+                badge: "Tidak Saling Mempengaruhi",
+                description: "Dua kejadian A dan B dikatakan <strong>saling bebas</strong> jika munculnya kejadian A <strong>tidak memengaruhi</strong> peluang munculnya kejadian B, dan sebaliknya. Biasanya terjadi pada dua percobaan berbeda atau pengambilan <em>dengan pengembalian</em>.",
+                formula: "P(A ∩ B) = P(A) × P(B)",
+                note: "Kata kunci dalam soal biasanya menggunakan kata penghubung <strong>\"DAN\"</strong>.",
+                exampleQuestion: "Sebuah koin logam dan sebuah dadu bersisi enam dilemparkan bersama-sama satu kali. Berapakah peluang munculnya sisi <strong>Gambar</strong> pada koin <strong>dan</strong> mata dadu <strong>prima</strong>?",
+                exampleSteps: [
+                    `Percobaan koin: S₁ = {Angka, Gambar}, n(S₁) = 2. Peluang muncul Gambar: P(A) = <strong>${frac(1, 2)}</strong>.`,
+                    `Percobaan dadu: S₂ = {1, 2, 3, 4, 5, 6}, n(S₂) = 6. Mata dadu prima = {2, 3, 5} → n(B) = 3, sehingga P(B) = ${frac(3, 6)} = <strong>${frac(1, 2)}</strong>.`,
+                    `Hasil koin tidak memengaruhi hasil dadu (saling bebas).`,
+                    `P(A ∩ B) = P(A) × P(B) = ${frac(1, 2)} × ${frac(1, 2)} = <strong>${frac(1, 4)}</strong>.`
+                ]
+            },
+            {
+                title: "4. Kejadian Bersyarat (Conditional Probability)",
+                badge: "Kejadian A dengan Syarat B Terjadi",
+                description: "Kejadian bersyarat adalah peluang terjadinya kejadian A dengan syarat kejadian B telah terjadi lebih dahulu (ditulis <strong>P(A|B)</strong>). Kejadian B mengubah ruang sampel bagi kejadian A (contoh: pengambilan <em>tanpa pengembalian</em>).",
+                formula: "P(A|B) = P(A ∩ B) / P(B)   atau   P(A ∩ B) = P(B) × P(A|B)",
+                note: "Sering ditandai frasa <strong>\"jika diketahui...\"</strong>, <strong>\"dengan syarat...\"</strong>, atau pengambilan berturut-turut <strong>tanpa pengembalian</strong>.",
+                exampleQuestion: "Sebuah kotak berisi 5 bola merah dan 3 bola biru. Diambil 2 bola satu per satu <strong>tanpa pengembalian</strong>. Berapa peluang terambilnya bola pertama merah <strong>dan</strong> bola kedua biru?",
+                exampleSteps: [
+                    `Total awal bola = 5 + 3 = 8 bola.`,
+                    `Peluang terambil bola pertama Merah: P(M₁) = <strong>${frac(5, 8)}</strong>.`,
+                    `Karena bola tidak dikembalikan, sisa bola di kotak tinggal <strong>7 bola</strong> (4 merah dan 3 biru).`,
+                    `Peluang terambil bola kedua Biru setelah bola pertama merah: P(B₂|M₁) = <strong>${frac(3, 7)}</strong>.`,
+                    `P(M₁ ∩ B₂) = ${frac(5, 8)} × ${frac(3, 7)} = <strong>${frac(15, 56)}</strong>.`
+                ]
+            }
+        ];
+
+        // -------------------------------------------------------------------
+        // DATA METADATA 10 LEVEL PROGRESIF
+        // -------------------------------------------------------------------
+        const levelsConfig = [
+            { level: 1, title: "Dasar Saling Lepas", difficulty: "Gampang", pointsPerQ: 10, desc: "Pelemparan dadu tunggal & kantong kelereng sederhana." },
+            { level: 2, title: "Koin & Dadu Saling Bebas", difficulty: "Gampang", pointsPerQ: 10, desc: "Dua percobaan acak terpisah dengan kata kunci 'DAN'." },
+            { level: 3, title: "Irisan & Pengembalian", difficulty: "Gampang", pointsPerQ: 10, desc: "Kejadian tidak saling lepas dasar & pengambilan dikembalikan." },
+            { level: 4, title: "Tantangan Kartu Bridge", difficulty: "Sedang", pointsPerQ: 15, desc: "Analisis 52 kartu remi (As, King, Sekop, Hati, Merah/Hitam)." },
+            { level: 5, title: "Kombinasi Dua Dadu", difficulty: "Sedang", pointsPerQ: 15, desc: "Menghitung ruang sampel 36 titik pada pelemparan 2 dadu." },
+            { level: 6, title: "Diagram Venn & Peluang Bebas", difficulty: "Sedang", pointsPerQ: 15, desc: "Soal survei kelas & peluang kelulusan dua orang." },
+            { level: 7, title: "Tanpa Pengembalian & Kotak", difficulty: "Sedang", pointsPerQ: 15, desc: "Pengambilan berturut-turut tanpa pengembalian & dua kotak." },
+            { level: 8, title: "Peluang Bersyarat P(A|B)", difficulty: "Susah", pointsPerQ: 20, desc: "Menghitung peluang bersyarat pada dadu & tabel kontingensi." },
+            { level: 9, title: "Kombinasi & Multi-Kejadian", difficulty: "Susah", pointsPerQ: 20, desc: "Pengambilan bola sekaligus & peluang pemanah tepat sasaran." },
+            { level: 10, title: "Final Boss: HOTS Probabilitas", difficulty: "Susah", pointsPerQ: 25, desc: "Peluang total dua kotak, 3 pengambilan beruntun, & aljabar peluang." }
+        ];
+
+        // -------------------------------------------------------------------
+        // DATA HALAMAN 4+: BANK 30 SOAL (3 SOAL PER LEVEL × 10 LEVEL)
+        // -------------------------------------------------------------------
+        const questionsBank = [
+            // ================= LEVEL 1: DASAR SALING LEPAS (GAMPANG) =================
+            {
+                id: 1, level: 1, points: 10, topic: "Kejadian Saling Lepas",
+                question: `Sebuah dadu bersisi enam dilempar sekali. Peluang munculnya mata dadu angka 2 <strong>atau</strong> angka 5 adalah...`,
+                options: [`${frac(1, 6)}`, `${frac(1, 3)}`, `${frac(1, 2)}`, `${frac(2, 3)}`, `${frac(5, 6)}`],
+                correctIndex: 1,
+                explanation: `Ruang sampel dadu n(S) = 6.<br>• Peluang angka 2: P(A) = ${frac(1, 6)}<br>• Peluang angka 5: P(B) = ${frac(1, 6)}<br>Karena saling lepas, P(A ∪ B) = ${frac(1, 6)} + ${frac(1, 6)} = ${frac(2, 6)} = <strong>${frac(1, 3)}</strong>.`
+            },
+            {
+                id: 2, level: 1, points: 10, topic: "Kejadian Saling Lepas",
+                question: `Di dalam sebuah kantong terdapat 4 kelereng merah, 3 kelereng biru, dan 5 kelereng hijau. Jika diambil satu kelereng secara acak, peluang terambilnya kelereng merah <strong>atau</strong> biru adalah...`,
+                options: [`${frac(1, 12)}`, `${frac(5, 12)}`, `${frac(7, 12)}`, `${frac(3, 4)}`, `${frac(2, 3)}`],
+                correctIndex: 2,
+                explanation: `Total kelereng n(S) = 4 + 3 + 5 = 12.<br>• P(Merah) = ${frac(4, 12)}<br>• P(Biru) = ${frac(3, 12)}<br>Kejadian saling lepas: P(Merah ∪ Biru) = ${frac(4, 12)} + ${frac(3, 12)} = <strong>${frac(7, 12)}</strong>.`
+            },
+            {
+                id: 3, level: 1, points: 10, topic: "Kejadian Saling Lepas",
+                question: `Kartu bernomor 1 sampai 10 dimasukkan ke dalam kotak. Jika diambil 1 kartu secara acak, peluang terambilnya kartu kelipatan 3 <strong>atau</strong> kartu bernomor 10 adalah...`,
+                options: [`${frac(3, 10)}`, `${frac(2, 5)}`, `${frac(1, 2)}`, `${frac(3, 5)}`, `${frac(1, 5)}`],
+                correctIndex: 1,
+                explanation: `n(S) = 10.<br>• Kelipatan 3: A = {3, 6, 9} → P(A) = ${frac(3, 10)}<br>• Nomor 10: B = {10} → P(B) = ${frac(1, 10)}<br>Tidak ada irisan, maka P(A ∪ B) = ${frac(3, 10)} + ${frac(1, 10)} = ${frac(4, 10)} = <strong>${frac(2, 5)}</strong>.`
+            },
+
+            // ================= LEVEL 2: KOIN & DADU SALING BEBAS (GAMPANG) =================
+            {
+                id: 4, level: 2, points: 10, topic: "Kejadian Saling Bebas",
+                question: `Dua buah koin logam dilempar secara bersamaan satu kali. Peluang munculnya sisi Angka pada koin pertama <strong>dan</strong> sisi Gambar pada koin kedua adalah...`,
+                options: [`${frac(1, 2)}`, `${frac(1, 3)}`, `${frac(1, 4)}`, `${frac(3, 4)}`, `${frac(1, 8)}`],
+                correctIndex: 2,
+                explanation: `• Peluang koin 1 muncul Angka: P(A) = ${frac(1, 2)}<br>• Peluang koin 2 muncul Gambar: P(B) = ${frac(1, 2)}<br>Karena saling bebas: P(A ∩ B) = ${frac(1, 2)} × ${frac(1, 2)} = <strong>${frac(1, 4)}</strong>.`
+            },
+            {
+                id: 5, level: 2, points: 10, topic: "Kejadian Saling Bebas",
+                question: `Sebuah dadu dan sekeping uang logam dilempar bersamaan. Peluang munculnya mata dadu 4 <strong>dan</strong> sisi Angka pada koin adalah...`,
+                options: [`${frac(1, 12)}`, `${frac(1, 6)}`, `${frac(1, 4)}`, `${frac(2, 3)}`, `${frac(7, 12)}`],
+                correctIndex: 0,
+                explanation: `• Peluang mata dadu 4: P(A) = ${frac(1, 6)}<br>• Peluang sisi Angka koin: P(B) = ${frac(1, 2)}<br>Saling bebas: P(A ∩ B) = ${frac(1, 6)} × ${frac(1, 2)} = <strong>${frac(1, 12)}</strong>.`
+            },
+            {
+                id: 6, level: 2, points: 10, topic: "Kejadian Saling Bebas",
+                question: `Sebuah koin dan sebuah dadu dilempar bersama-sama. Peluang munculnya sisi Gambar pada koin <strong>dan</strong> mata dadu kelipatan 3 adalah...`,
+                options: [`${frac(1, 3)}`, `${frac(1, 4)}`, `${frac(1, 6)}`, `${frac(1, 2)}`, `${frac(5, 6)}`],
+                correctIndex: 2,
+                explanation: `• Peluang Gambar pada koin: P(A) = ${frac(1, 2)}<br>• Mata dadu kelipatan 3 = {3, 6} → P(B) = ${frac(2, 6)} = ${frac(1, 3)}<br>P(A ∩ B) = ${frac(1, 2)} × ${frac(1, 3)} = <strong>${frac(1, 6)}</strong>.`
+            },
+
+            // ================= LEVEL 3: IRISAN & PENGEMBALIAN (GAMPANG) =================
+            {
+                id: 7, level: 3, points: 10, topic: "Kejadian Tidak Saling Lepas",
+                question: `Sebuah dadu dilemparkan sekali. Peluang munculnya mata dadu genap <strong>atau</strong> mata dadu lebih dari 4 adalah...`,
+                options: [`${frac(1, 3)}`, `${frac(1, 2)}`, `${frac(2, 3)}`, `${frac(5, 6)}`, `${frac(1, 6)}`],
+                correctIndex: 2,
+                explanation: `• A (genap) = {2, 4, 6} → P(A) = ${frac(3, 6)}<br>• B (> 4) = {5, 6} → P(B) = ${frac(2, 6)}<br>• Irisan (A ∩ B) = {6} → P(A ∩ B) = ${frac(1, 6)}<br>P(A ∪ B) = ${frac(3, 6)} + ${frac(2, 6)} - ${frac(1, 6)} = ${frac(4, 6)} = <strong>${frac(2, 3)}</strong>.`
+            },
+            {
+                id: 8, level: 3, points: 10, topic: "Kejadian Saling Bebas (Dengan Pengembalian)",
+                question: `Kotak berisi 3 bola putih dan 2 bola hitam. Diambil 1 bola, dicatat warnanya, lalu <strong>dikembalikan lagi</strong> ke kotak. Kemudian diambil 1 bola lagi. Peluang keduanya bola putih adalah...`,
+                options: [`${frac(3, 10)}`, `${frac(6, 25)}`, `${frac(9, 25)}`, `${frac(3, 5)}`, `${frac(4, 25)}`],
+                correctIndex: 2,
+                explanation: `Total bola = 5. Karena bola dikembalikan, peluang pertama dan kedua tetap sama:<br>P(Putih 1) = ${frac(3, 5)}, P(Putih 2) = ${frac(3, 5)}.<br>P(Putih 1 ∩ Putih 2) = ${frac(3, 5)} × ${frac(3, 5)} = <strong>${frac(9, 25)}</strong>.`
+            },
+            {
+                id: 9, level: 3, points: 10, topic: "Kejadian Tidak Saling Lepas",
+                question: `Dari angka 1 sampai 8 dipilih satu angka secara acak. Peluang terpilihnya angka ganjil <strong>atau</strong> angka prima adalah...`,
+                options: [`${frac(1, 2)}`, `${frac(5, 8)}`, `${frac(3, 4)}`, `${frac(7, 8)}`, `${frac(3, 8)}`],
+                correctIndex: 1,
+                explanation: `n(S) = 8.<br>• A (ganjil) = {1, 3, 5, 7} → n(A) = 4<br>• B (prima) = {2, 3, 5, 7} → n(B) = 4<br>• A ∩ B = {3, 5, 7} → n(A ∩ B) = 3<br>P(A ∪ B) = ${frac(4, 8)} + ${frac(4, 8)} - ${frac(3, 8)} = <strong>${frac(5, 8)}</strong>.`
+            },
+
+            // ================= LEVEL 4: TANTANGAN KARTU BRIDGE (SEDANG) =================
+            {
+                id: 10, level: 4, points: 15, topic: "Kejadian Tidak Saling Lepas (Kartu Remi)",
+                question: `Dari satu set kartu remi (52 kartu), diambil satu kartu secara acak. Peluang terambilnya kartu <strong>King</strong> atau kartu bergambar <strong>Sekop (Spade)</strong> adalah...`,
+                options: [`${frac(4, 13)}`, `${frac(17, 52)}`, `${frac(1, 4)}`, `${frac(9, 26)}`, `${frac(15, 52)}`],
+                correctIndex: 0,
+                explanation: `• Jumlah kartu King = 4 → P(King) = ${frac(4, 52)}<br>• Jumlah kartu Sekop = 13 → P(Sekop) = ${frac(13, 52)}<br>• Irisan (King Sekop) = 1 → P(King ∩ Sekop) = ${frac(1, 52)}<br>P(King ∪ Sekop) = ${frac(4, 52)} + ${frac(13, 52)} - ${frac(1, 52)} = ${frac(16, 52)} = <strong>${frac(4, 13)}</strong>.`
+            },
+            {
+                id: 11, level: 4, points: 15, topic: "Kejadian Tidak Saling Lepas (Kartu Remi)",
+                question: `Satu kartu diambil secara acak dari setumpuk kartu bridge (52 kartu). Peluang terambilnya kartu <strong>Queen</strong> atau kartu berwarna <strong>Hitam</strong> adalah...`,
+                options: [`${frac(15, 26)}`, `${frac(7, 13)}`, `${frac(1, 2)}`, `${frac(17, 52)}`, `${frac(8, 13)}`],
+                correctIndex: 1,
+                explanation: `• Kartu Queen = 4 → P(Queen) = ${frac(4, 52)}<br>• Kartu Hitam (Sekop & Keriting) = 26 → P(Hitam) = ${frac(26, 52)}<br>• Queen Hitam = 2 → P(Queen ∩ Hitam) = ${frac(2, 52)}<br>P(Queen ∪ Hitam) = ${frac(4, 52)} + ${frac(26, 52)} - ${frac(2, 52)} = ${frac(28, 52)} = <strong>${frac(7, 13)}</strong>.`
+            },
+            {
+                id: 12, level: 4, points: 15, topic: "Kejadian Saling Bebas (Kartu Remi)",
+                question: `Dari 52 kartu bridge diambil 1 kartu, dicatat lalu <strong>dikembalikan</strong>, kemudian diambil 1 kartu lagi. Peluang terambil kartu pertama <strong>As</strong> dan kartu kedua <strong>Hati (Heart)</strong> adalah...`,
+                options: [`${frac(1, 52)}`, `${frac(1, 13)}`, `${frac(1, 4)}`, `${frac(17, 52)}`, `${frac(4, 52)}`],
+                correctIndex: 0,
+                explanation: `• Peluang kartu As: P(As) = ${frac(4, 52)} = ${frac(1, 13)}<br>• Peluang kartu Hati: P(Hati) = ${frac(13, 52)} = ${frac(1, 4)}<br>Karena dikembalikan (saling bebas): P(As ∩ Hati) = ${frac(1, 13)} × ${frac(1, 4)} = <strong>${frac(1, 52)}</strong>.`
+            },
+
+            // ================= LEVEL 5: KOMBINASI DUA DADU (SEDANG) =================
+            {
+                id: 13, level: 5, points: 15, topic: "Kejadian Saling Lepas (Dua Dadu)",
+                question: `Dua buah dadu dilemparkan bersamaan satu kali. Peluang munculnya jumlah mata dadu <strong>4 atau 9</strong> adalah...`,
+                options: [`${frac(5, 36)}`, `${frac(1, 6)}`, `${frac(7, 36)}`, `${frac(2, 9)}`, `${frac(1, 4)}`],
+                correctIndex: 2,
+                explanation: `n(S) untuk 2 dadu = 36.<br>• Jumlah 4: {(1,3), (2,2), (3,1)} → 3 titik sampel.<br>• Jumlah 9: {(3,6), (4,5), (5,4), (6,3)} → 4 titik sampel.<br>Saling lepas: P(4 ∪ 9) = ${frac(3, 36)} + ${frac(4, 36)} = <strong>${frac(7, 36)}</strong>.`
+            },
+            {
+                id: 14, level: 5, points: 15, topic: "Kejadian Tidak Saling Lepas (Dua Dadu)",
+                question: `Dua buah dadu dilemparkan bersamaan. Peluang munculnya mata dadu <strong>kembar</strong> atau <strong>berjumlah 6</strong> adalah...`,
+                options: [`${frac(11, 36)}`, `${frac(5, 18)}`, `${frac(1, 3)}`, `${frac(1, 4)}`, `${frac(2, 9)}`],
+                correctIndex: 1,
+                explanation: `• A (kembar): {(1,1),(2,2),(3,3),(4,4),(5,5),(6,6)} → n(A) = 6<br>• B (jumlah 6): {(1,5),(2,4),(3,3),(4,2),(5,1)} → n(B) = 5<br>• Irisan (A ∩ B): {(3,3)} → n(A ∩ B) = 1<br>P(A ∪ B) = ${frac(6, 36)} + ${frac(5, 36)} - ${frac(1, 36)} = ${frac(10, 36)} = <strong>${frac(5, 18)}</strong>.`
+            },
+            {
+                id: 15, level: 5, points: 15, topic: "Kejadian Saling Bebas (Dua Dadu)",
+                question: `Dua dadu (merah dan putih) dilempar bersamaan. Peluang munculnya angka <strong>genap pada dadu merah</strong> dan angka <strong>prima pada dadu putih</strong> adalah...`,
+                options: [`${frac(1, 4)}`, `${frac(1, 2)}`, `${frac(1, 3)}`, `${frac(1, 6)}`, `${frac(3, 4)}`],
+                correctIndex: 0,
+                explanation: `• Dadu merah genap = {2, 4, 6} → P(A) = ${frac(3, 6)} = ${frac(1, 2)}<br>• Dadu putih prima = {2, 3, 5} → P(B) = ${frac(3, 6)} = ${frac(1, 2)}<br>Saling bebas: P(A ∩ B) = ${frac(1, 2)} × ${frac(1, 2)} = <strong>${frac(1, 4)}</strong>.`
+            },
+
+            // ================= LEVEL 6: DIAGRAM VENN & PELUANG BEBAS (SEDANG) =================
+            {
+                id: 16, level: 6, points: 15, topic: "Kejadian Tidak Saling Lepas",
+                question: `Dari 40 siswa kelas 12 7, terdapat 24 siswa menyukai Matematika, 18 siswa menyukai Fisika, dan 10 siswa menyukai keduanya. Jika dipilih 1 siswa secara acak, peluang terpilih siswa yang menyukai Matematika <strong>atau</strong> Fisika adalah...`,
+                options: [`${frac(4, 5)}`, `${frac(21, 20)}`, `${frac(3, 4)}`, `${frac(13, 20)}`, `${frac(1, 4)}`],
+                correctIndex: 0,
+                explanation: `n(S) = 40.<br>n(M ∪ F) = n(M) + n(F) - n(M ∩ F) = 24 + 18 - 10 = 32 siswa.<br>P(M ∪ F) = ${frac(32, 40)} = <strong>${frac(4, 5)}</strong>.`
+            },
+            {
+                id: 17, level: 6, points: 15, topic: "Kejadian Saling Bebas",
+                question: `Peluang Andi lulus ujian Matematika adalah 0,8 dan peluang Budi lulus ujian Matematika adalah 0,75. Peluang <strong>Andi lulus tetapi Budi tidak lulus</strong> adalah...`,
+                options: [`0,60`, `0,25`, `0,20`, `0,15`, `0,05`],
+                correctIndex: 2,
+                explanation: `• P(Andi lulus) = 0,8<br>• P(Budi tidak lulus) = 1 - 0,75 = 0,25<br>Karena kelulusan mereka saling bebas:<br>P(Andi lulus ∩ Budi gagal) = 0,8 × 0,25 = <strong>0,20</strong>.`
+            },
+            {
+                id: 18, level: 6, points: 15, topic: "Kejadian Saling Bebas (Komplemen)",
+                question: `Peluang Hani tepat waktu ke sekolah adalah ${frac(4, 5)}, sedangkan peluang Rina tepat waktu adalah ${frac(3, 4)}. Peluang <strong>keduanya terlambat</strong> pada hari yang sama adalah...`,
+                options: [`${frac(3, 5)}`, `${frac(1, 20)}`, `${frac(9, 20)}`, `${frac(1, 4)}`, `${frac(7, 20)}`],
+                correctIndex: 1,
+                explanation: `• P(Hani terlambat) = 1 - ${frac(4, 5)} = ${frac(1, 5)}<br>• P(Rina terlambat) = 1 - ${frac(3, 4)} = ${frac(1, 4)}<br>P(keduanya terlambat) = ${frac(1, 5)} × ${frac(1, 4)} = <strong>${frac(1, 20)}</strong>.`
+            },
+
+            // ================= LEVEL 7: TANPA PENGEMBALIAN & DUA KOTAK (SEDANG) =================
+            {
+                id: 19, level: 7, points: 15, topic: "Kejadian Bersyarat (Tanpa Pengembalian)",
+                question: `Sebuah keranjang berisi 6 apel merah dan 4 apel hijau. Diambil 2 apel satu per satu <strong>tanpa pengembalian</strong>. Peluang terambilnya kedua apel berwarna merah adalah...`,
+                options: [`${frac(9, 25)}`, `${frac(1, 3)}`, `${frac(2, 5)}`, `${frac(1, 5)}`, `${frac(3, 10)}`],
+                correctIndex: 1,
+                explanation: `Total awal = 10 apel.<br>• Pengambilan 1 merah: P(M₁) = ${frac(6, 10)}<br>• Tanpa pengembalian, sisa 5 merah dari 9 apel: P(M₂|M₁) = ${frac(5, 9)}<br>P(M₁ ∩ M₂) = ${frac(6, 10)} × ${frac(5, 9)} = ${frac(30, 90)} = <strong>${frac(1, 3)}</strong>.`
+            },
+            {
+                id: 20, level: 7, points: 15, topic: "Kejadian Saling Bebas (Dua Kotak)",
+                question: `Kotak I berisi 4 bola merah dan 2 bola kuning. Kotak II berisi 3 bola merah dan 5 bola kuning. Dari masing-masing kotak diambil 1 bola secara acak. Peluang terambil bola merah dari Kotak I <strong>dan</strong> bola kuning dari Kotak II adalah...`,
+                options: [`${frac(5, 12)}`, `${frac(1, 4)}`, `${frac(5, 24)}`, `${frac(1, 3)}`, `${frac(15, 48)}`],
+                correctIndex: 0,
+                explanation: `• Dari Kotak I (total 6): P(Merah I) = ${frac(4, 6)} = ${frac(2, 3)}<br>• Dari Kotak II (total 8): P(Kuning II) = ${frac(5, 8)}<br>Saling bebas: P = ${frac(2, 3)} × ${frac(5, 8)} = ${frac(10, 24)} = <strong>${frac(5, 12)}</strong>.`
+            },
+            {
+                id: 21, level: 7, points: 15, topic: "Kejadian Bersyarat (Rumus Dasar)",
+                question: `Diketahui P(A) = 0,5, P(B) = 0,4, dan P(A ∩ B) = 0,2. Nilai peluang bersyarat <strong>P(A|B)</strong> adalah...`,
+                options: [`0,20`, `0,40`, `0,50`, `0,70`, `0,80`],
+                correctIndex: 2,
+                explanation: `Gunakan rumus kejadian bersyarat:<br>P(A|B) = ${frac("P(A ∩ B)", "P(B)")} = ${frac("0,2", "0,4")} = <strong>0,50</strong>.`
+            },
+
+            // ================= LEVEL 8: PELUANG BERSYARAT P(A|B) (SUSAH) =================
+            {
+                id: 22, level: 8, points: 20, topic: "Kejadian Bersyarat (Dua Dadu)",
+                question: `Dua buah dadu dilemparkan bersamaan satu kali. Jika diketahui <strong>jumlah mata dadu yang muncul adalah 8</strong>, berapakah peluang bahwa <strong>salah satu dadu menunjukkan angka 3</strong>?`,
+                options: [`${frac(1, 18)}`, `${frac(2, 5)}`, `${frac(1, 5)}`, `${frac(5, 36)}`, `${frac(1, 3)}`],
+                correctIndex: 1,
+                explanation: `Syarat B (jumlah dadu = 8): {(2,6), (3,5), (4,4), (5,3), (6,2)} → <strong>n(B) = 5</strong>.<br>Kejadian A ∩ B (jumlah 8 DAN ada angka 3): {(3,5), (5,3)} → <strong>n(A ∩ B) = 2</strong>.<br>Maka P(A|B) = ${frac("n(A ∩ B)", "n(B)")} = <strong>${frac(2, 5)}</strong>.`
+            },
+            {
+                id: 23, level: 8, points: 20, topic: "Kejadian Bersyarat (Tabel Kontingensi)",
+                question: `Di suatu kelas terdapat 20 siswa laki-laki (12 berkacamata) dan 30 siswa perempuan (15 berkacamata). Jika dipilih satu siswa secara acak dan <strong>diketahui ia berkacamata</strong>, peluang bahwa siswa tersebut adalah <strong>perempuan</strong> adalah...`,
+                options: [`${frac(3, 10)}`, `${frac(1, 2)}`, `${frac(5, 9)}`, `${frac(4, 9)}`, `${frac(3, 5)}`],
+                correctIndex: 2,
+                explanation: `• Total siswa berkacamata (Syarat B) = 12 (laki-laki) + 15 (perempuan) = <strong>27 siswa</strong>.<br>• Siswa perempuan yang berkacamata (A ∩ B) = <strong>15 siswa</strong>.<br>P(Perempuan | Berkacamata) = ${frac(15, 27)} = <strong>${frac(5, 9)}</strong>.`
+            },
+            {
+                id: 24, level: 8, points: 20, topic: "Kejadian Tidak Saling Lepas & Bersyarat",
+                question: `Diketahui A dan B adalah dua kejadian dengan P(A) = ${frac(1, 3)}, P(B) = ${frac(1, 4)}, dan P(A ∪ B) = ${frac(1, 2)}. Nilai dari <strong>P(B|A)</strong> adalah...`,
+                options: [`${frac(1, 12)}`, `${frac(1, 4)}`, `${frac(1, 3)}`, `${frac(3, 4)}`, `${frac(2, 3)}`],
+                correctIndex: 1,
+                explanation: `1) Cari P(A ∩ B) dulu:<br>P(A ∩ B) = P(A) + P(B) - P(A ∪ B) = ${frac(1, 3)} + ${frac(1, 4)} - ${frac(1, 2)} = ${frac("4 + 3 - 6", 12)} = ${frac(1, 12)}.<br>2) Hitung P(B|A):<br>P(B|A) = ${frac("P(A ∩ B)", "P(A)")} = ${frac("1/12", "1/3")} = ${frac(1, 12)} × ${frac(3, 1)} = <strong>${frac(1, 4)}</strong>.`
+            },
+
+            // ================= LEVEL 9: KOMBINASI & MULTI-KEJADIAN (SUSAH) =================
+            {
+                id: 25, level: 9, points: 20, topic: "Kombinasi Pengambilan Sekaligus",
+                question: `Dalam sebuah kotak terdapat 5 bola merah dan 4 bola biru. Diambil 2 bola secara <strong>sekaligus</strong> (acak). Peluang terambilnya 1 bola merah dan 1 bola biru adalah...`,
+                options: [`${frac(5, 18)}`, `${frac(5, 9)}`, `${frac(20, 81)}`, `${frac(4, 9)}`, `${frac(1, 2)}`],
+                correctIndex: 1,
+                explanation: `Menggunakan kombinasi untuk pengambilan sekaligus dari 9 bola:<br>• n(S) = C(9,2) = ${frac("9 × 8", "2")} = 36.<br>• n(1M dan 1B) = C(5,1) × C(4,1) = 5 × 4 = 20.<br>P = ${frac(20, 36)} = <strong>${frac(5, 9)}</strong>.`
+            },
+            {
+                id: 26, level: 9, points: 20, topic: "Kejadian Saling Bebas (Tepat 2 Kena)",
+                question: `Tiga orang pemanah A, B, dan C masing-masing memiliki peluang mengenai sasaran berturut-turut ${frac(1, 2)}, ${frac(2, 3)}, dan ${frac(3, 4)}. Jika ketiganya memanah bersamaan, peluang <strong>tepat dua orang</strong> mengenai sasaran adalah...`,
+                options: [`${frac(1, 4)}`, `${frac(11, 24)}`, `${frac(3, 8)}`, `${frac(13, 24)}`, `${frac(1, 2)}`],
+                correctIndex: 1,
+                explanation: `Ada 3 kasus saling lepas untuk tepat 2 orang kena:<br>1) A & B kena, C meleset: ${frac(1, 2)} × ${frac(2, 3)} × ${frac(1, 4)} = ${frac(2, 24)}<br>2) A & C kena, B meleset: ${frac(1, 2)} × ${frac(1, 3)} × ${frac(3, 4)} = ${frac(3, 24)}<br>3) B & C kena, A meleset: ${frac(1, 2)} × ${frac(2, 3)} × ${frac(3, 4)} = ${frac(6, 24)}<br>Total Peluang = ${frac(2 + 3 + 6, 24)} = <strong>${frac(11, 24)}</strong>.`
+            },
+            {
+                id: 27, level: 9, points: 20, topic: "Kombinasi & Peluang Komplemen",
+                question: `Sebuah tim olimpiade beranggotakan 4 siswa dipilih dari 6 siswa putra dan 4 siswa putri. Peluang terpilihnya <strong>paling sedikit 1 siswa putri</strong> dalam tim tersebut adalah...`,
+                options: [`${frac(13, 14)}`, `${frac(1, 14)}`, `${frac(6, 7)}`, `${frac(5, 7)}`, `${frac(29, 30)}`],
+                correctIndex: 0,
+                explanation: `Total calon = 10 siswa.<br>• Total cara memilih 4 siswa: n(S) = C(10,4) = 210.<br>• Komplemen (semua putra / 0 putri): C(6,4) = 15 → P(0 putri) = ${frac(15, 210)} = ${frac(1, 14)}.<br>• P(minimal 1 putri) = 1 - ${frac(1, 14)} = <strong>${frac(13, 14)}</strong>.`
+            },
+
+            // ================= LEVEL 10: FINAL BOSS HOTS PROBABILITAS (SUSAH) =================
+            {
+                id: 28, level: 10, points: 25, topic: "Pengambilan 3 Bola Tanpa Pengembalian",
+                question: `Sebuah kotak berisi 4 bola merah dan 3 bola putih. Diambil 3 bola satu per satu <strong>tanpa pengembalian</strong>. Peluang terambilnya bola pertama merah, kedua putih, dan ketiga merah adalah...`,
+                options: [`${frac(6, 35)}`, `${frac(4, 35)}`, `${frac(12, 343)}`, `${frac(2, 7)}`, `${frac(18, 210)}`],
+                correctIndex: 0,
+                explanation: `Total awal = 7 bola (4M, 3P).<br>• Pengambilan 1 (Merah): ${frac(4, 7)} (sisa 3M, 3P = 6 bola)<br>• Pengambilan 2 (Putih): ${frac(3, 6)} (sisa 3M, 2P = 5 bola)<br>• Pengambilan 3 (Merah): ${frac(3, 5)}<br>P = ${frac(4, 7)} × ${frac(3, 6)} × ${frac(3, 5)} = ${frac(36, 210)} = <strong>${frac(6, 35)}</strong>.`
+            },
+            {
+                id: 29, level: 10, points: 25, topic: "HOTS: Peluang Total & Bersyarat (Dua Kotak)",
+                question: `Kotak A berisi 2 bola merah dan 3 bola putih. Kotak B berisi 4 bola merah dan 1 bola putih. Dipilih satu kotak secara acak, lalu diambil 1 bola dari kotak terpilih. Peluang terambilnya <strong>bola merah</strong> adalah...`,
+                options: [`${frac(3, 5)}`, `${frac(2, 5)}`, `${frac(4, 5)}`, `${frac(7, 10)}`, `${frac(1, 2)}`],
+                correctIndex: 0,
+                explanation: `Peluang memilih Kotak A = ${frac(1, 2)} dan memilih Kotak B = ${frac(1, 2)}.<br>• Terpilih Kotak A & Merah: ${frac(1, 2)} × ${frac(2, 5)} = ${frac(2, 10)}<br>• Terpilih Kotak B & Merah: ${frac(1, 2)} × ${frac(4, 5)} = ${frac(4, 10)}<br>Total Peluang Merah = ${frac(2, 10)} + ${frac(4, 10)} = ${frac(6, 10)} = <strong>${frac(3, 5)}</strong>.`
+            },
+            {
+                id: 30, level: 10, points: 25, topic: "HOTS: Aljabar Kejadian Saling Bebas",
+                question: `Diketahui A dan B adalah dua kejadian yang <strong>saling bebas</strong>. Jika P(A) = 0,4 dan P(A ∪ B) = 0,7, maka nilai dari <strong>P(B)</strong> adalah...`,
+                options: [`0,30`, `0,42`, `0,50`, `0,58`, `0,75`],
+                correctIndex: 2,
+                explanation: `Karena A dan B saling bebas, maka P(A ∩ B) = P(A) × P(B) = 0,4 × P(B).<br>Substitusikan ke rumus gabungan:<br>P(A ∪ B) = P(A) + P(B) - P(A ∩ B)<br>0,7 = 0,4 + P(B) - 0,4·P(B)<br>0,3 = 0,6·P(B) → P(B) = ${frac("0,3", "0,6")} = <strong>0,50</strong>.`
+            }
+        ];
+
+        // -------------------------------------------------------------------
+        // STATE & PROGRES 10 LEVEL
+        // -------------------------------------------------------------------
+        let currentPage = 1;
+        let activeLevel = 1;
+        let currentQuestions = [];
+        let currentQIndex = 0;
+        let levelScore = 0;
+        let levelLives = 3;
+        let streak = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let answeredCurrent = false;
+
+        // Menyimpan progres tiap level: { 1: { completed: true, bestScore: 35, stars: 3 }, ... }
+        let levelProgress = {};
+
+        function getTotalCumulativeScore() {
+            return Object.values(levelProgress).reduce((acc, item) => acc + (item.bestScore || 0), 0);
+        }
+
+        function getNextRecommendedLevel() {
+            for (let i = 1; i <= 10; i++) {
+                if (!levelProgress[i] || !levelProgress[i].completed) {
+                    return i;
+                }
+            }
+            return 1;
+        }
+
+        function resetAllProgress() {
+            levelProgress = {};
+            streak = 0;
+            renderLevelMap();
+        }
+
+        function goToPage(pageNum) {
+            currentPage = pageNum;
+            [1, 2, 3, 4].forEach(num => {
+                const el = document.getElementById(`page-${num}`);
+                if (el) el.classList.add('hidden');
+            });
+
+            const target = document.getElementById(`page-${pageNum}`);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.remove('animate-pop');
+                void target.offsetWidth;
+                target.classList.add('animate-pop');
+            }
+
+            const topNav = document.getElementById('top-nav');
+            if (pageNum === 1) {
+                topNav.classList.add('hidden');
+            } else {
+                topNav.classList.remove('hidden');
+            }
+
+            [1, 2, 3, 4].forEach(num => {
+                const btn = document.getElementById(`nav-btn-${num}`);
+                if (btn) {
+                    if (num === pageNum) {
+                        btn.className = "px-2.5 py-1.5 rounded-lg transition-all bg-indigo-600 text-white shadow-sm";
+                    } else {
+                        btn.className = "px-2.5 py-1.5 rounded-lg transition-all text-slate-600 hover:text-indigo-600";
+                    }
+                }
+            });
+
+            if (pageNum === 4) {
+                quitToLobby();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // -------------------------------------------------------------------
+        // LOGIKA HALAMAN 3: TAB MATERI & CONTOH SOAL
+        // -------------------------------------------------------------------
+        function selectMaterialTab(index) {
+            const mat = materialsData[index];
+            
+            // Update tampilan tombol tab
+            for (let i = 0; i < 4; i++) {
+                const tabBtn = document.getElementById(`mat-tab-${i}`);
+                if (i === index) {
+                    tabBtn.className = "p-3.5 rounded-2xl font-bold text-xs sm:text-sm text-left transition-all border-2 bg-indigo-600 text-white border-indigo-600 shadow-md transform scale-[1.01]";
+                } else {
+                    tabBtn.className = "p-3.5 rounded-2xl font-bold text-xs sm:text-sm text-left transition-all border-2 bg-white text-slate-700 border-slate-200 hover:border-indigo-300";
+                }
+            }
+
+            // Render isi materi + contoh soal
+            const container = document.getElementById('material-content');
+            const stepsHtml = mat.exampleSteps.map((step, idx) => `
+                <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                    <span>${step}</span>
+                </li>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="animate-pop">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">${mat.title}</h3>
+                        <span class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full border border-amber-200">${mat.badge}</span>
+                    </div>
+                    
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+                        ${mat.description}
+                    </p>
+
+                    <!-- Kotak Rumus -->
+                    <div class="math-box mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span class="text-xs uppercase tracking-wider text-indigo-300 font-sans font-bold">Rumus Utama:</span>
+                        <span class="text-base sm:text-lg font-bold tracking-wide text-amber-300">${mat.formula}</span>
+                    </div>
+
+                    <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-3.5 text-xs sm:text-sm text-blue-900 mb-6 flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-info text-blue-600 mt-0.5"></i>
+                        <div>${mat.note}</div>
+                    </div>
+
+                    <!-- Bagian Contoh Soal & Pembahasan -->
+                    <div class="bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200">
+                        <div class="flex items-center gap-2 text-emerald-700 font-extrabold text-xs sm:text-sm uppercase tracking-wider mb-2">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <span>Contoh Soal & Pembahasan</span>
+                        </div>
+                        <p class="font-bold text-slate-900 text-sm sm:text-base mb-4 leading-relaxed">
+                            "${mat.exampleQuestion}"
+                        </p>
+                        <div class="bg-white rounded-xl p-4 border border-slate-200/90">
+                            <div class="text-xs font-extrabold text-slate-400 uppercase tracking-wider mb-2.5">Langkah Penyelesaian:</div>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                ${stepsHtml}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // -------------------------------------------------------------------
+        // LOGIKA HALAMAN 4+: PETA 10 LEVEL & ARENA GAME
+        // -------------------------------------------------------------------
+        function renderLevelMap() {
+            const grid = document.getElementById('levels-grid');
+            const totalScoreEl = document.getElementById('lobby-total-score');
+            const nextBtnText = document.getElementById('btn-continue-level-text');
+
+            totalScoreEl.innerText = getTotalCumulativeScore();
+            const nextLvl = getNextRecommendedLevel();
+            nextBtnText.innerText = levelProgress[10]?.completed ? "Mainkan Ulang Level 1" : `Lanjutkan Level ${nextLvl}`;
+
+            grid.innerHTML = levelsConfig.map(cfg => {
+                const prog = levelProgress[cfg.level];
+                const isCompleted = prog && prog.completed;
+                const isNext = (cfg.level === nextLvl && !levelProgress[10]?.completed);
+
+                let badgeColor = "bg-emerald-100 text-emerald-700";
+                let borderStyle = "border-slate-200 hover:border-indigo-400";
+                if (cfg.difficulty === "Sedang") badgeColor = "bg-amber-100 text-amber-700";
+                if (cfg.difficulty === "Susah") badgeColor = "bg-rose-100 text-rose-700";
+
+                if (isCompleted) {
+                    borderStyle = "border-emerald-400 bg-emerald-50/40 hover:border-emerald-500";
+                } else if (isNext) {
+                    borderStyle = "border-indigo-500 ring-2 ring-indigo-500/20 bg-indigo-50/30";
+                }
+
+                const starsHtml = isCompleted
+                    ? `<div class="text-amber-400 text-xs mt-1">${'⭐'.repeat(prog.stars)}${'☆'.repeat(3 - prog.stars)}</div>`
+                    : `<div class="text-slate-300 text-xs mt-1">☆☆☆</div>`;
+
+                return `
+                    <button onclick="startLevel(${cfg.level})" class="p-4 rounded-2xl bg-white border-2 ${borderStyle} text-left shadow-sm hover:shadow-md transform hover:-translate-y-1 transition-all flex flex-col justify-between relative group">
+                        ${isNext ? `<span class="absolute -top-2.5 right-3 bg-indigo-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">TARGET</span>` : ''}
+                        ${isCompleted ? `<span class="absolute -top-2.5 right-3 bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow"><i class="fa-solid fa-check"></i> LULUS</span>` : ''}
+                        
+                        <div>
+                            <div class="flex items-center justify-between gap-1 mb-2">
+                                <span class="text-xs font-extrabold text-indigo-600">LEVEL ${cfg.level}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${badgeColor}">${cfg.difficulty}</span>
+                            </div>
+                            <h3 class="font-extrabold text-sm text-slate-900 leading-snug group-hover:text-indigo-700 transition-colors">
+                                ${cfg.title}
+                            </h3>
+                            <p class="text-[11px] text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+                                ${cfg.desc}
+                            </p>
+                        </div>
+
+                        <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                            <div>
+                                ${starsHtml}
+                                <div class="text-[10px] font-bold text-slate-400 mt-0.5">3 Soal • +${cfg.pointsPerQ} poin/soal</div>
+                            </div>
+                            <div class="w-7 h-7 rounded-lg bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-600 flex items-center justify-center text-xs transition-colors">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function quitToLobby() {
+            document.getElementById('quiz-lobby').classList.remove('hidden');
+            document.getElementById('quiz-arena').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            renderLevelMap();
+        }
+
+        function startLevel(lvlNum) {
+            activeLevel = lvlNum;
+            currentQuestions = questionsBank.filter(q => q.level === lvlNum);
+            currentQIndex = 0;
+            levelScore = 0;
+            levelLives = 3;
+            correctCount = 0;
+            wrongCount = 0;
+
+            document.getElementById('quiz-lobby').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-arena').classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function updateHeartsHUD() {
+            const heartsEl = document.getElementById('hud-hearts');
+            const full = '❤️'.repeat(Math.max(0, levelLives));
+            const empty = '🖤'.repeat(Math.max(0, 3 - levelLives));
+            heartsEl.innerText = full + empty;
+        }
+
+        function renderQuestion() {
+            answeredCurrent = false;
+            const q = currentQuestions[currentQIndex];
+            const cfg = levelsConfig[activeLevel - 1];
+            const total = currentQuestions.length;
+
+            // Update HUD
+            document.getElementById('hud-level-badge').innerText = `Level ${activeLevel} / 10`;
+            document.getElementById('q-counter').innerText = `Soal ${currentQIndex + 1} / ${total}`;
+            document.getElementById('hud-score').innerText = levelScore;
+            document.getElementById('hud-streak').innerText = streak;
+            updateHeartsHUD();
+
+            document.getElementById('hud-level-title').innerText = `Level ${activeLevel}: ${cfg.title}`;
+            document.getElementById('hud-progress-text').innerText = `Soal ${currentQIndex + 1} dari ${total}`;
+            
+            const progressPct = ((currentQIndex + 1) / total) * 100;
+            document.getElementById('q-progress-bar').style.width = `${progressPct}%`;
+
+            // Badge Level Kesulitan
+            const diffBadge = document.getElementById('q-difficulty-badge');
+            diffBadge.innerText = `${cfg.difficulty} (+${q.points} Poin)`;
+            if (cfg.difficulty === 'Gampang') {
+                diffBadge.className = "px-3 py-1 rounded-xl font-bold text-xs uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+            } else if (cfg.difficulty === 'Sedang') {
+                diffBadge.className = "px-3 py-1 rounded-xl font-bold text-xs uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30";
+            } else {
+                diffBadge.className = "px-3 py-1 rounded-xl font-bold text-xs uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/30";
+            }
+
+            // Topik & Teks Soal
+            document.getElementById('q-topic-tag').innerText = q.topic;
+            document.getElementById('q-text').innerHTML = q.question;
+
+            // Sembunyikan feedback & tombol lanjut
+            document.getElementById('q-feedback').classList.add('hidden');
+            document.getElementById('btn-next-question').classList.add('hidden');
+
+            // Render 5 Pilihan Jawaban (A, B, C, D, E)
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            const optionsContainer = document.getElementById('q-options');
+            optionsContainer.innerHTML = q.options.map((opt, idx) => `
+                <button onclick="selectAnswer(${idx})" id="opt-btn-${idx}" class="w-full p-4 rounded-2xl bg-white hover:bg-indigo-50/70 border-2 border-slate-200 hover:border-indigo-400 text-left transition-all flex items-center gap-3.5 group shadow-sm">
+                    <span id="opt-letter-${idx}" class="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-700 font-extrabold text-sm flex items-center justify-center shrink-0 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="font-semibold text-slate-800 text-base sm:text-lg">${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectAnswer(selectedIdx) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const q = currentQuestions[currentQIndex];
+            const isCorrect = (selectedIdx === q.correctIndex);
+
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                const letter = document.getElementById(`opt-letter-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-indigo-50/70', 'hover:border-indigo-400');
+
+                if (idx === q.correctIndex) {
+                    btn.className = "w-full p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-left flex items-center gap-3.5 shadow-sm";
+                    letter.className = "w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0";
+                    letter.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = "w-full p-4 rounded-2xl bg-rose-50 border-2 border-rose-500 text-left flex items-center gap-3.5 animate-shake";
+                    letter.className = "w-9 h-9 rounded-xl bg-rose-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0";
+                    letter.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                } else {
+                    btn.classList.add('opacity-55');
+                }
+            });
+
+            const feedbackBox = document.getElementById('q-feedback');
+            const fbIcon = document.getElementById('fb-icon');
+            const fbTitle = document.getElementById('fb-title');
+            const fbSubtitle = document.getElementById('fb-subtitle');
+
+            if (isCorrect) {
+                streak++;
+                correctCount++;
+                const bonus = streak >= 3 ? 5 : 0;
+                const earned = q.points + bonus;
+                levelScore += earned;
+
+                feedbackBox.className = "rounded-2xl p-5 sm:p-6 mb-6 border-2 bg-emerald-50/90 border-emerald-300 text-emerald-950 animate-pop";
+                fbIcon.className = "w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl font-bold shrink-0";
+                fbIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                fbTitle.innerText = "Tepat Sekali! Jawaban Benar 🎉";
+                fbSubtitle.innerText = bonus > 0 
+                    ? `+${q.points} Poin + ${bonus} Bonus Streak (${streak}x beruntun)!`
+                    : `+${q.points} Poin ditambahkan!`;
+            } else {
+                streak = 0;
+                wrongCount++;
+                levelLives--;
+                updateHeartsHUD();
+
+                feedbackBox.className = "rounded-2xl p-5 sm:p-6 mb-6 border-2 bg-rose-50/90 border-rose-300 text-rose-950 animate-pop";
+                fbIcon.className = "w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center text-xl font-bold shrink-0";
+                fbIcon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                fbTitle.innerText = "Kurang Tepat! Nyawa Berkurang 1 ❤️";
+                fbSubtitle.innerText = "Pelajari pembahasan langkah demi langkah di bawah ini:";
+            }
+
+            document.getElementById('hud-score').innerText = levelScore;
+            document.getElementById('hud-streak').innerText = streak;
+            document.getElementById('fb-explanation').innerHTML = q.explanation;
+            feedbackBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('btn-next-question');
+            const nextText = document.getElementById('btn-next-text');
+            nextText.innerText = (currentQIndex === currentQuestions.length - 1) ? `Selesaikan Level ${activeLevel}` : "Soal Berikutnya";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentQIndex < currentQuestions.length - 1) {
+                currentQIndex++;
+                renderQuestion();
+            } else {
+                showLevelResult();
+            }
+        }
+
+        function showLevelResult() {
+            document.getElementById('quiz-arena').classList.add('hidden');
+            const resSection = document.getElementById('quiz-result');
+            resSection.classList.remove('hidden');
+
+            const cfg = levelsConfig[activeLevel - 1];
+            const passed = correctCount >= 2; // Minimal benar 2 dari 3 soal untuk lulus level
+            const stars = correctCount === 3 ? 3 : (correctCount === 2 ? 2 : (correctCount === 1 ? 1 : 0));
+
+            // Simpan skor terbaik level ini
+            const prevBest = levelProgress[activeLevel]?.bestScore || 0;
+            const prevCompleted = levelProgress[activeLevel]?.completed || false;
+            const prevStars = levelProgress[activeLevel]?.stars || 0;
+
+            levelProgress[activeLevel] = {
+                completed: prevCompleted || passed,
+                bestScore: Math.max(prevBest, levelScore),
+                stars: Math.max(prevStars, stars)
+            };
+
+            const iconBox = document.getElementById('res-icon-box');
+            const tagEl = document.getElementById('res-tag');
+            const titleEl = document.getElementById('res-title');
+            const badgeEl = document.getElementById('res-badge');
+            const actionsEl = document.getElementById('res-actions');
+
+            document.getElementById('res-score').innerText = levelScore;
+            document.getElementById('res-correct').innerText = correctCount;
+            document.getElementById('res-wrong').innerText = wrongCount;
+            document.getElementById('res-total-all').innerText = getTotalCumulativeScore();
+
+            if (passed) {
+                if (activeLevel === 10) {
+                    iconBox.className = "w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-4xl mx-auto mb-5 shadow-xl animate-bounce";
+                    iconBox.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                    tagEl.innerText = "SELAMAT! SEMUA 10 LEVEL DITAKLUKKAN!";
+                    titleEl.innerText = "Grandmaster Peluang Kejadian Majemuk! 🏆";
+                    badgeEl.innerText = `${'⭐'.repeat(stars)} (${correctCount}/3 Benar)`;
+                } else {
+                    iconBox.className = "w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center text-4xl mx-auto mb-5 shadow-xl animate-bounce";
+                    iconBox.innerHTML = '<i class="fa-solid fa-trophy"></i>';
+                    tagEl.innerText = `LEVEL ${activeLevel} SELESAI • NAIK LEVEL!`;
+                    titleEl.innerText = `Level ${activeLevel}: ${cfg.title} Lulus!`;
+                    badgeEl.innerText = `${'⭐'.repeat(stars)} Bintang ${stars} (${correctCount}/3 Benar)`;
+                }
+            } else {
+                iconBox.className = "w-20 h-20 rounded-3xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center text-4xl mx-auto mb-5 shadow-xl";
+                iconBox.innerHTML = '<i class="fa-solid fa-rotate-right"></i>';
+                tagEl.innerText = `LEVEL ${activeLevel} BELUM LULUS`;
+                titleEl.innerText = "Butuh Minimal 2 Jawaban Benar!";
+                badgeEl.innerText = `Skor Benar: ${correctCount}/3 • Ayo coba lagi!`;
+            }
+
+            // Tombol Aksi Bawah Layar Hasil Level
+            let buttonsHtml = `
+                <button onclick="startLevel(${activeLevel})" class="px-5 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm sm:text-base transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Ulangi Level ${activeLevel}</span>
+                </button>
+            `;
+
+            if (activeLevel < 10) {
+                buttonsHtml += `
+                    <button onclick="startLevel(${activeLevel + 1})" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-indigo-500/30 transition-all flex items-center gap-2">
+                        <span>Lanjut ke Level ${activeLevel + 1}</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                `;
+            }
+
+            buttonsHtml += `
+                <button onclick="quitToLobby()" class="px-5 py-3.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-sm sm:text-base transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-map"></i>
+                    <span>Peta 10 Level</span>
+                </button>
+            `;
+
+            actionsEl.innerHTML = buttonsHtml;
+        }
+
+        // Inisialisasi tab materi pertama & peta level saat halaman dimuat
+        window.onload = function() {
+            selectMaterialTab(0);
+            renderLevelMap();
+        };
+    </script>
+</body>
+</html>
